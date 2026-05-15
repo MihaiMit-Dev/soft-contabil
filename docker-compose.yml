@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: soft-contabil-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${SOFT_CONTABIL_DB_NAME:-soft_contabil}
+      POSTGRES_USER: ${SOFT_CONTABIL_DB_USER:-softcontabil}
+      POSTGRES_PASSWORD: ${SOFT_CONTABIL_DB_PASSWORD:-change-me-local-only}
+    ports:
+      - "${SOFT_CONTABIL_DB_PORT:-5433}:5432"
+    volumes:
+      - softcontabil_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${SOFT_CONTABIL_DB_USER:-softcontabil} -d ${SOFT_CONTABIL_DB_NAME:-soft_contabil}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  softcontabil_pgdata:
