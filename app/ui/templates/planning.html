@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Plan lunar · FP&A{% endblock %}
+{% block body %}
+<h1>Plan lunar</h1>
+<p class="sub">Assumptions → outlook pe 12 luni. Procentul manual suprascrie procentul calculat (inclusiv 0%).</p>
+
+<div class="card">
+  <form method="post" action="/planning">
+    <label>Anul planului</label>
+    <input type="number" name="an" value="{{ an }}" style="max-width:140px">
+    <label style="margin-top:14px">Assumptions — <code>metric | bază | procent_calculat | procent_manual</code>
+      (lasă ultima coloană goală ca să folosești procentul calculat)</label>
+    <textarea name="assumptions">{{ assumptions_text }}</textarea>
+    <p style="margin:12px 0 0"><button type="submit">Accept assumptions → generează outlook</button></p>
+  </form>
+</div>
+
+{% if eroare %}<div class="err">{{ eroare }}</div>{% endif %}
+
+{% if randuri_assumptions %}
+<div class="card">
+  <h1 style="font-size:16px">Procent efectiv aplicat</h1>
+  <table>
+    <thead><tr><th>Metric</th><th>Calculat</th><th>Manual</th><th>Efectiv</th></tr></thead>
+    <tbody>
+      {% for r in randuri_assumptions %}
+      <tr>
+        <td>{{ r.assumption.metric }}</td>
+        <td class="num">{{ "%.2f"|format(r.assumption.procent_calculat) }}%</td>
+        <td class="num">
+          {% if r.assumption.procent_manual is not none %}
+            <span class="badge b-manual">{{ "%.2f"|format(r.assumption.procent_manual) }}%</span>
+          {% else %}<span class="note">—</span>{% endif %}
+        </td>
+        <td class="num"><b>{{ "%.2f"|format(r.efectiv) }}%</b></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+
+{% if grid %}
+<div class="card">
+  <h1 style="font-size:16px">Outlook {{ an }} — pe lună</h1>
+  <table>
+    <thead>
+      <tr><th>Metric</th>{% for l in luni %}<th class="num">L{{ l }}</th>{% endfor %}<th class="num">Total an</th></tr>
+    </thead>
+    <tbody>
+      {% for row in grid %}
+      <tr>
+        <td><b>{{ row.metric }}</b></td>
+        {% for v in row.valori %}<td class="num">{{ "{:,.0f}".format(v) }}</td>{% endfor %}
+        <td class="num"><b>{{ "{:,.0f}".format(row.total) }}</b></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}

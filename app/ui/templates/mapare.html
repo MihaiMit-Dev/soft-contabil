@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Mapare conturi · FP&A{% endblock %}
+{% block body %}
+<h1>Mapare conturi</h1>
+<p class="sub">Auto-mapare sursă → plan canonic, cu scor de încredere. Corectează orice rând.</p>
+
+<div class="card">
+  <form method="post" action="/mapare">
+    <label>Conturi-sursă — câte unul pe linie: <code>cod | denumire | raport</code></label>
+    <textarea name="surse">{{ surse_text }}</textarea>
+    <p style="margin:12px 0 0"><button type="submit">Re-mapează</button></p>
+  </form>
+</div>
+
+<div class="stats">
+  <div class="stat"><b>{{ stats.total }}</b><span>total</span></div>
+  <div class="stat"><b>{{ stats.mapate }}</b><span>mapate</span></div>
+  <div class="stat"><b>{{ stats.confirmate }}</b><span>confirmate</span></div>
+  <div class="stat"><b>{{ stats.necesita_revizuire }}</b><span>de revizuit</span></div>
+</div>
+
+<div class="card">
+  <table>
+    <thead>
+      <tr>
+        <th>Cont-sursă</th><th>Cont canonic</th><th>Scor</th>
+        <th>Origine</th><th>Corecție manuală</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in randuri %}
+      {% set m = r.mapare %}
+      <tr>
+        <td><code>{{ m.cont_sursa_cod }}</code> · {{ m.denumire_sursa }}</td>
+        <td>
+          {% if m.cont_canonic_cod %}
+            <code>{{ m.cont_canonic_cod }}</code> · {{ r.denumire_canonic }}
+          {% else %}
+            <span class="note">— nemapat —</span>
+          {% endif %}
+        </td>
+        <td class="num">{{ "%.2f"|format(m.scor) }}</td>
+        <td>
+          {% if m.necesita_revizuire %}<span class="badge b-rev">REVIZUIRE</span>
+          {% elif m.sursa.value == "MANUAL" %}<span class="badge b-manual">MANUAL ✓</span>
+          {% else %}<span class="badge b-ai">AI</span>{% endif %}
+        </td>
+        <td>
+          <form class="inline" method="post" action="/mapare/{{ tabel_id }}/corectie">
+            <input type="hidden" name="rand" value="{{ r.index }}">
+            <input type="hidden" name="surse_text" value="{{ surse_text }}">
+            <select name="cont_canonic_cod">
+              {% for c in plan_canonic %}
+              <option value="{{ c.cod }}" {% if c.cod == m.cont_canonic_cod %}selected{% endif %}>
+                {{ c.cod }} · {{ c.denumire }}
+              </option>
+              {% endfor %}
+            </select>
+            <button class="ghost" type="submit">Aplică</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

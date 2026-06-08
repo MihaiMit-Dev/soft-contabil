@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}FP&A · soft-contabil{% endblock %}</title>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --ink:#e2e8f0; --mut:#94a3b8;
+            --acc:#38bdf8; --ok:#34d399; --warn:#fbbf24; --line:#334155; }
+    * { box-sizing: border-box; }
+    body { margin:0; font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+           background:var(--bg); color:var(--ink); }
+    header { background:var(--card); border-bottom:1px solid var(--line); padding:14px 24px;
+             display:flex; gap:24px; align-items:center; }
+    header b { color:var(--acc); }
+    header a { color:var(--ink); text-decoration:none; padding:4px 8px; border-radius:6px; }
+    header a:hover { background:#334155; }
+    main { max-width:1100px; margin:0 auto; padding:28px 24px; }
+    h1 { font-size:22px; margin:0 0 4px; }
+    .sub { color:var(--mut); margin:0 0 20px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px;
+            padding:20px; margin-bottom:22px; }
+    label { display:block; color:var(--mut); font-size:13px; margin-bottom:6px; }
+    textarea, input[type=number] { width:100%; background:#0b1220; color:var(--ink);
+            border:1px solid var(--line); border-radius:8px; padding:10px; font:13px/1.5 ui-monospace,monospace; }
+    textarea { min-height:130px; resize:vertical; }
+    button { background:var(--acc); color:#06283d; border:0; border-radius:8px;
+             padding:9px 16px; font-weight:600; cursor:pointer; }
+    button:hover { filter:brightness(1.08); }
+    button.ghost { background:#334155; color:var(--ink); }
+    table { width:100%; border-collapse:collapse; font-size:14px; }
+    th,td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); }
+    th { color:var(--mut); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+    td.num { text-align:right; font-variant-numeric:tabular-nums; }
+    .badge { font-size:11px; padding:2px 8px; border-radius:999px; font-weight:600; }
+    .b-ai { background:#0c4a6e; color:#7dd3fc; }
+    .b-manual { background:#064e3b; color:#6ee7b7; }
+    .b-rev { background:#78350f; color:#fcd34d; }
+    .pill { display:inline-flex; gap:6px; align-items:center; }
+    .stats { display:flex; gap:18px; flex-wrap:wrap; margin-bottom:16px; }
+    .stat { background:#0b1220; border:1px solid var(--line); border-radius:10px; padding:10px 16px; }
+    .stat b { display:block; font-size:22px; color:var(--acc); }
+    .stat span { color:var(--mut); font-size:12px; }
+    select { background:#0b1220; color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:5px; }
+    form.inline { display:flex; gap:6px; align-items:center; margin:0; }
+    .err { background:#7f1d1d; color:#fecaca; padding:10px 14px; border-radius:8px; }
+    .note { color:var(--mut); font-size:13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <b>FP&amp;A</b>
+    <a href="/">Acasă</a>
+    <a href="/mapare">Mapare conturi</a>
+    <a href="/planning">Plan lunar</a>
+    <a href="/docs">API</a>
+  </header>
+  <main>{% block body %}{% endblock %}</main>
+</body>
+</html>

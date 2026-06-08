@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Semantic Finance Layer &amp; Planning</h1>
+<p class="sub">Demo local peste logica de domeniu — date în memorie, fără persistență.</p>
+
+<div class="card">
+  <h1 style="font-size:18px">Mapare conturi</h1>
+  <p class="note">Fiecare firmă etichetează conturile diferit. Stratul mapează
+    automat conturile-sursă pe planul canonic, cu scor de încredere, și permite
+    corecția manuală a oricărui rând.</p>
+  <p><a href="/mapare"><button>Deschide maparea →</button></a></p>
+</div>
+
+<div class="card">
+  <h1 style="font-size:18px">Plan lunar</h1>
+  <p class="note">Assumptions cu o celulă de procent manual (suprascrie procentul
+    calculat). La accept, se generează outlook-ul pe 12 luni.</p>
+  <p><a href="/planning"><button>Deschide planul →</button></a></p>
+</div>
+
+<p class="note">Ingestia reală (NetSuite / Excel) pornește când ajung fișierele
+  în <code>docs/reference/</code>.</p>
+{% endblock %}
